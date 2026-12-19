@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodSleigh – Load the Sleigh</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="sky">
+    <a class="back" href="index.html" aria-label="Back to home">←</a>
+    <h1><span class="bob">🛷</span> Load the Sleigh</h1>
+    <p class="tag">One photo of the leftover food. We do the rest.</p>
+    <div class="track" id="track" style="--step:0" aria-hidden="true">
+      <div class="track-line"><i></i><span class="track-sleigh">🛷</span></div>
+      <ol class="track-steps"><li>Photo</li><li>Amount</li><li>Details</li><li>Sent</li></ol>
+    </div>
+  </header>
+
+  <main>
+    <p id="modeNote" class="note" hidden></p>
+
+    <section class="card">
+      <h2><span class="num">1</span> Photo of the leftover food</h2>
+      <label class="photo-drop" id="drop">
+        <input type="file" id="photo" accept="image/*" capture="environment" hidden>
+        <span class="drop-icon">📸</span>
+        <b>Take or choose a photo</b>
+        <small>Show the whole vessel. Keep a spoon or plate next to it for size.</small>
+      </label>
+      <div class="scan-wrap" id="scanWrap" hidden>
+        <img id="preview" class="preview" alt="Your food photo">
+        <div class="scan" id="scan" hidden><i class="scan-line"></i><p id="scanText"></p></div>
+        <button type="button" class="retake" id="retake">↺ Retake</button>
+      </div>
+      <button id="btnAi" class="big go shine" disabled>🤖 Ask AI how much is left</button>
+      <p id="aiStatus" class="small" role="status"></p>
+
+      <details id="manual" class="manual">
+        <summary>✋ Or estimate by hand</summary>
+        <p class="label">What food?</p>
+        <div class="chips" id="foodChips"></div>
+        <select id="mFood" hidden></select>
+        <p class="label">Which vessel?</p>
+        <div class="vessels" id="vesselChips"></div>
+        <select id="mContainer" hidden></select>
+        <div class="pot-row">
+          <svg class="pot" viewBox="0 0 120 110" aria-hidden="true">
+            <defs><clipPath id="potClip"><path d="M14 40 H106 L98 98 Q96 106 88 106 H32 Q24 106 22 98 Z"/></clipPath></defs>
+            <g class="steam"><path d="M42 26 q-6 -8 0 -16"/><path d="M60 26 q-6 -8 0 -16"/><path d="M78 26 q-6 -8 0 -16"/></g>
+            <path d="M14 40 H106 L98 98 Q96 106 88 106 H32 Q24 106 22 98 Z" fill="#f1ebe4"/>
+            <rect class="pot-fill" id="potFill" clip-path="url(#potClip)" x="0" y="40" width="120" height="66" fill="#e9a23b"/>
+            <path d="M14 40 H106 L98 98 Q96 106 88 106 H32 Q24 106 22 98 Z" fill="none" stroke="#7b6a5c" stroke-width="3"/>
+            <rect x="6" y="33" width="108" height="9" rx="4.5" fill="#7b6a5c"/>
+            <path d="M6 52 h-4 v14 h6" fill="none" stroke="#7b6a5c" stroke-width="3"/>
+            <path d="M114 52 h4 v14 h-6" fill="none" stroke="#7b6a5c" stroke-width="3"/>
+          </svg>
+          <div>
+            <label for="mFill">How full? <b id="mFillVal">50%</b></label>
+            <input type="range" id="mFill" min="5" max="100" step="5" value="50">
+            <p class="live-est" id="mLive"></p>
+          </div>
+        </div>
+        <button id="btnManual" class="big go">Use this estimate</button>
+      </details>
+    </section>
+
+    <section class="card pop" id="stepResult" hidden>
+      <h2><span class="num">2</span> How much is left</h2>
+      <div class="result-top">
+        <div>
+          <p id="resFood" class="big-text"></p>
+          <p id="resMeta" class="small"></p>
+        </div>
+        <div class="conf" id="resConf"></div>
+      </div>
+      <p class="amount" id="resAmount"></p>
+      <div class="plates-viz" id="platesViz" aria-hidden="true"></div>
+      <p class="small">Each 🍛 = 5 plates · faded = maybe</p>
+      <p class="bubble" id="resWhy" hidden></p>
+      <ul id="resWarn" class="warn-chips"></ul>
+      <label for="plates">Plates you are sure about</label>
+      <div class="stepper">
+        <button type="button" data-step="-5">−5</button>
+        <button type="button" data-step="-1">−</button>
+        <input type="number" id="plates" min="1" max="5000" inputmode="numeric">
+        <button type="button" data-step="1">+</button>
+        <button type="button" data-step="5">+5</button>
+      </div>
+      <p class="small">We start with the lower number, so nobody is promised food that isn't there.</p>
+    </section>
+
+    <section class="card pop" id="stepDetails" hidden>
+      <h2><span class="num">3</span> A few details</h2>
+      <label for="event">Event</label>
+      <input id="event" placeholder="e.g. Reddy–Rao wedding" maxlength="60">
+
+      <p class="label">Veg or non-veg?</p>
+      <div class="choices">
+        <label class="choice veg"><input type="radio" name="veg" value="yes"><span>🟢</span>Veg</label>
+        <label class="choice nonveg"><input type="radio" name="veg" value="no"><span>🔴</span>Non-veg</label>
+      </div>
+
+      <p class="label">When was it cooked?</p>
+      <div class="chips" id="cookChips">
+        <button type="button" data-ago="0">Just now</button>
+        <button type="button" data-ago="1">1 hr ago</button>
+        <button type="button" data-ago="2">2 hrs ago</button>
+        <button type="button" data-ago="3">3 hrs ago</button>
+      </div>
+      <input type="time" id="cookedAt" class="small-input" aria-label="Cooked at">
+      <p class="hint" id="safeHint"></p>
+
+      <p class="label">Where is the food?</p>
+      <div class="chips" id="placeChips"></div>
+      <select id="place" hidden></select>
+      <input id="area" placeholder="Hall name / area (optional)" maxlength="60" style="margin-top:10px">
+
+      <label class="switch"><input type="checkbox" id="safe"><span class="slider"></span>
+        <span>The food is untouched by guests and has been kept covered.</span></label>
+
+      <button id="btnSend" class="big red shine">🛷 Send the Sleigh</button>
+      <p id="sendStatus" class="small" role="status"></p>
+    </section>
+
+    <section class="card pop" id="mine" hidden>
+      <h2>🛷 Your sleighs</h2>
+      <ul id="myList" class="list"></ul>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/donate.js"></script>
+</body>
+</html>

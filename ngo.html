@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FoodSleigh – Make a Wish</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="sky">
+    <a class="back" href="index.html" aria-label="Back to home">←</a>
+    <h1><span class="bob">✋</span> Make a Wish</h1>
+    <p class="tag">For NGOs, shelters, orphanages and old-age homes</p>
+  </header>
+
+  <main>
+    <p id="modeNote" class="note" hidden></p>
+    <button id="btnSound" class="big ghost bell">🔔 Turn on sound alerts for new food</button>
+
+    <section id="offers"></section>
+
+    <section class="card waiting-card pop" id="waitingCard" hidden>
+      <div class="radar">🛷</div>
+      <b>Listening for sleighs nearby…</b>
+      <p class="small">Keep this page open. We'll ring the moment a wedding has food for you.</p>
+    </section>
+
+    <section class="card" id="collectCard" hidden>
+      <h2>🛷 Food you are collecting</h2>
+      <ul id="collect" class="list"></ul>
+    </section>
+
+    <section class="card" id="myWishesCard" hidden>
+      <h2>✋ Your wishes</h2>
+      <ul id="myWishes" class="list"></ul>
+    </section>
+
+    <section class="card">
+      <details id="wishBox" open>
+        <summary>✋ Make a new wish</summary>
+        <label for="ngo">NGO / shelter name</label>
+        <input id="ngo" placeholder="e.g. Sneh Basera night shelter" maxlength="60">
+
+        <p class="label">How many people can you feed tonight?</p>
+        <div class="stepper">
+          <button type="button" data-step="-10">−10</button>
+          <button type="button" data-step="-1">−</button>
+          <input type="number" id="people" min="1" max="5000" value="60" inputmode="numeric" aria-label="People to feed">
+          <button type="button" data-step="1">+</button>
+          <button type="button" data-step="10">+10</button>
+        </div>
+        <div class="chips" id="peopleChips" style="margin-top:8px">
+          <button type="button" data-value="20">20</button>
+          <button type="button" data-value="50">50</button>
+          <button type="button" data-value="100">100</button>
+          <button type="button" data-value="200">200</button>
+        </div>
+
+        <p class="label">We can collect within</p>
+        <div class="chips" id="kmChips">
+          <button type="button" data-value="3">🚶 3 km</button>
+          <button type="button" data-value="5">🛵 5 km</button>
+          <button type="button" data-value="10">🛺 10 km</button>
+          <button type="button" data-value="20">🚐 20 km</button>
+        </div>
+        <select id="maxKm" hidden>
+          <option value="3">3</option><option value="5" selected>5</option>
+          <option value="10">10</option><option value="20">20</option>
+        </select>
+
+        <p class="label">Open until</p>
+        <div class="chips" id="untilChips">
+          <button type="button" data-hours="2">+2 hours</button>
+          <button type="button" data-hours="4">+4 hours</button>
+          <button type="button" data-hours="6">+6 hours</button>
+        </div>
+        <input type="time" id="openUntil" class="small-input" aria-label="Open until">
+
+        <label class="switch"><input type="checkbox" id="nonVegOk" checked><span class="slider"></span>
+          <span>We can accept non-veg food too</span></label>
+
+        <p class="label">Where are you?</p>
+        <div class="chips" id="placeChips"></div>
+        <select id="place" hidden></select>
+        <input id="area" placeholder="Area / address hint (optional)" maxlength="60" style="margin-top:10px">
+
+        <button id="btnWish" class="big go shine">✋ Raise our hand</button>
+        <p id="wishStatus" class="small" role="status"></p>
+      </details>
+    </section>
+
+    <section class="card" id="historyCard" hidden>
+      <h2>❤️ Delivered</h2>
+      <ul id="history" class="list"></ul>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/logic.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/ngo.js"></script>
+</body>
+</html>
